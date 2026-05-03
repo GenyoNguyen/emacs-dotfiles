@@ -5,8 +5,9 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(dash-functional gruber-darker-theme ido-completing-read+ magit
-                     paredit smex)))
+   '(cape consult corfu dash-functional embark embark-consult
+          gruber-darker-theme ido-completing-read+ magit marginalia
+          multiple-cursors orderless paredit smex vertico)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.

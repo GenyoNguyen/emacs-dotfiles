@@ -6,37 +6,31 @@
 
 (add-to-list 'default-frame-alist '(font . "mononoki-16"))
 
-(set-frame-parameter nil 'alpha-background 40)
-(add-to-list 'default-frame-alist `(alpha-background . 40))
+(set-frame-parameter nil 'alpha-background 90)
+(add-to-list 'default-frame-alist `(alpha-background . 90))
 
 (tool-bar-mode 0)
 (menu-bar-mode 0)
 (scroll-bar-mode 0)
+(tooltip-mode 0)
 (column-number-mode 1)
 (winner-mode 1)
 (electric-pair-mode 1)
 (show-paren-mode 1)
 (global-display-line-numbers-mode 1)
+(savehist-mode 1)
+(recentf-mode 1)
 (setq display-line-numbers-type 'relative)
 
 (load-file custom-file)
 
 (rc/require-theme 'gruber-darker)
 
-;; ido
-(rc/require 'smex 'ido-completing-read+)
-
-(ido-mode 1)
-(ido-everywhere 1)
-(ido-ubiquitous-mode 1)
-
-(keymap-global-set "M-x" 'smex)
-(keymap-global-set "M-X" 'smex-major-mode-commands)
-;; Old M-x
-(keymap-global-set "C-c C-c M-x" 'execute-extended-command)
-
 (when (string= system-type "darwin")
   (setq dired-use-ls-dired nil))
+
+;; c-mode
+(setq-default c-basic-offset 4)
 
 ;; paredit
 (rc/require 'paredit)
@@ -80,3 +74,56 @@
 
 (keymap-global-set "C-c m s" 'magit-status)
 (keymap-global-set "C-c m l" 'magit-log)
+
+;;; multiple cursors
+(rc/require 'multiple-cursors)
+
+(keymap-global-set "C-C C-C"  'mc/edit-lines)
+(keymap-global-set "C->"          'mc/mark-next-like-this)
+(keymap-global-set "C-<"          'mc/mark-previous-like-this)
+(keymap-global-set "C-c C-<"      'mc/mark-all-like-this)
+(keymap-global-set "C-\""         'mc/skip-to-next-like-this)
+(keymap-global-set "C-:"          'mc/skip-to-previous-like-this)
+
+;;; dired
+(require 'dired-x)
+(setq dired-omit-files
+      (concat dired-omit-files "\\|^\\..+$"))
+(setq-default dired-dwim-target t)
+(setq dired-listing-switches "-alh")
+(setq dired-mouse-drag-files t)
+
+;;; modern completion stack
+(rc/require
+ 'vertico
+ 'orderless
+ 'marginalia
+ 'embark-consult)
+
+(vertico-mode 1)
+(marginalia-mode 1)
+
+(setq completion-styles '(orderless basic))
+
+(keymap-global-set "M-X" #'consult-mode-command)
+
+(keymap-global-set "C-c f" #'consult-fd)
+(keymap-global-set "C-c p s" #'consult-ripgrep)
+(keymap-global-set "C-c p f" #'project-find-file)
+(keymap-global-set "C-c o a" #'consult-org-agenda)
+(keymap-global-set "C-c p r" #'consult-recent-file)
+
+(keymap-global-set "C-c b b" #'consult-buffer)
+(keymap-global-set "C-c b k" #'kill-current-buffer)
+
+;; Corfu + cape
+
+(rc/require 'corfu 'cape)
+(global-corfu-mode)
+
+(setq corfu-cycle t)
+(setq corfu-auto t)
+(setq corfu-history-mode t)
+
+(add-to-list 'completion-at-point-functions #'cape-file)
+(add-to-list 'completion-at-point-functions #'cape-dabbrev)
